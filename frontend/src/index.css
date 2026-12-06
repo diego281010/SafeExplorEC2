@@ -1,0 +1,177 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --heading: var(--sans);
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--page-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-strong);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* =========================================================
+   Paleta semántica de la app (paneles, formularios, tarjetas)
+   Claro = colores originales del proyecto (Cambios-Nicolay)
+   Oscuro = colores nuevos, aplicados SOLO cuando se activa
+   el botón de modo oscuro del Header (clase .dark-theme)
+   ========================================================= */
+:root {
+  --brand-bg: #701b23;
+  --brand-bg-hover: #a31d22;
+  --brand-text: #701b23;
+  --brand-accent: #ffae00;
+
+  --page-bg: #f4f1ec;
+  --card-bg: #fff;
+  --card-border: #ddd;
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --card-shadow-strong: rgba(0, 0, 0, 0.35);
+
+  --input-bg: #f2f2f2;
+  --hero-gradient: linear-gradient(180deg, #100900 0%, #3d2600 100%);
+
+  --text-strong: #222;
+  --text-body: #444;
+  --text-muted: #555;
+  --text-soft: #888;
+  --text-faint: #666;
+}
+
+/* ===== Modo oscuro activado desde el botón del Header ===== */
+html.dark-theme {
+  --brand-bg: #0b2545;
+  --brand-bg-hover: #163b6b;
+  --brand-text: #7ec8e3;
+  --brand-accent: #ffae00;
+
+  --page-bg: #37373D;
+  --card-bg: #161b22;
+  --card-border: #2a3542;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --card-shadow-strong: rgba(0, 0, 0, 0.5);
+
+  --input-bg: #161b22;
+  --hero-gradient: linear-gradient(180deg, #05070a 0%, #10151d 100%);
+
+  --text-strong: #7ec8e3;
+  --text-body: #9db4c7;
+  --text-muted: #9db4c7;
+  --text-soft: #7a93a8;
+  --text-faint: #5b7185;
+}
+
+html.dark-theme body {
+  background: var(--page-bg);
+}
+
+html.dark-theme .about,
+html.dark-theme .footer__col p,
+html.dark-theme .footer__col a,
+html.dark-theme .footer__brand h3 {
+  color: var(--text);
+}
+
+html.dark-theme footer {
+  background-color: #101217 !important;
+}
+
+html.dark-theme .about {
+  background-color: #37373D;
+}
+
+html.dark-theme .quito {
+  filter: brightness(0.85);
+}

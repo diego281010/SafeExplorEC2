@@ -1,0 +1,343 @@
+.admin-zonas {
+  padding: 2.5rem 4rem 4rem;
+  background: #f4f1ec;
+  min-height: 80vh;
+}
+
+.admin-zonas h1 {
+  color: #701b23;
+  margin-bottom: 0.3rem;
+}
+
+.admin-zonas__subtitle {
+  color: #555;
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+
+.admin-zonas__layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.admin-zonas__form {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.6rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.admin-zonas__form h3 {
+  margin: 0 0 0.4rem;
+  color: #701b23;
+}
+
+.admin-zonas__form .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-zonas__form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.admin-zonas__form input,
+.admin-zonas__form select,
+.admin-zonas__form textarea {
+  padding: 9px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.admin-zonas__form textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.admin-zonas__form input:focus,
+.admin-zonas__form select:focus,
+.admin-zonas__form textarea:focus {
+  border-color: #ffae00;
+}
+
+.admin-zonas__preview {
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 6px;
+  border: 1px solid #ddd;
+}
+
+.admin-zonas__criminal {
+  border: 1px dashed #ffae00;
+  border-radius: 10px;
+  padding: 0.8rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.admin-zonas__criminal legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #701b23;
+  padding: 0 6px;
+}
+
+.admin-zonas__form-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.admin-zonas .btn {
+  background: #701b23;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.admin-zonas .btn:hover {
+  opacity: 0.9;
+}
+
+.admin-zonas .btn--outline {
+  background: transparent;
+  color: #701b23;
+  border: 1px solid #701b23;
+}
+
+.admin-zonas .errors {
+  color: #c0392b;
+  font-size: 0.78rem;
+}
+
+.admin-zonas__list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.admin-zonas__list-header h3 {
+  color: #701b23;
+  margin: 0;
+}
+
+.admin-zonas__list-header select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.admin-zonas__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.zona-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.zona-card__img {
+  width: calc(100% + 2.4rem);
+  margin: -1.1rem -1.2rem 0.3rem;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+
+.zona-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.zona-card__top h4 {
+  margin: 0;
+  color: #222;
+}
+
+.zona-card__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.zona-card__tag--riesgo {
+  background: #b02a2a;
+}
+
+.zona-card__tag--turistica {
+  background: #2f8f5b;
+}
+
+.zona-card__map-link {
+  color: #1a73e8;
+  font-size: 0.85rem;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.zona-card__map-link:hover {
+  text-decoration: underline;
+}
+
+.zona-card__desc {
+  font-size: 0.88rem;
+  color: #555;
+  margin: 0;
+}
+
+.zona-card__crime {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #444;
+}
+
+.zona-card__crime .nivel {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.nivel--bajo { background: #4caf50; }
+.nivel--medio { background: #f0ad4e; }
+.nivel--alto { background: #d9534f; }
+
+.zona-card__actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.zona-card__actions .update-btn,
+.zona-card__actions .delete-btn {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.zona-card__actions .update-btn {
+  background: #ffae00;
+  color: #2b1b1b;
+}
+
+.zona-card__actions .delete-btn {
+  background: #e14646;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .admin-zonas {
+    padding: 2rem 1.2rem 3rem;
+  }
+  .admin-zonas__layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-zonas__form {
+    position: static;
+  }
+}
+
+/* ===== MODO OSCURO ===== */
+html.dark-theme .admin-zonas {
+  background: #37373D;
+}
+
+html.dark-theme .admin-zonas h1,
+html.dark-theme .admin-zonas__form h3,
+html.dark-theme .admin-zonas__criminal legend,
+html.dark-theme .admin-zonas__list-header h3,
+html.dark-theme .admin-zonas__list-header select,
+html.dark-theme .admin-zonas .btn--outline {
+  color: #7EC8E3;
+}
+
+html.dark-theme .admin-zonas__subtitle {
+  color: #9db4c7;
+}
+
+html.dark-theme .admin-zonas__form {
+  background: #161b22;
+  border: 1px solid #2a3542;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-theme .admin-zonas__form label {
+  color: #9db4c7;
+}
+
+html.dark-theme .admin-zonas__form input,
+html.dark-theme .admin-zonas__form select,
+html.dark-theme .admin-zonas__form textarea {
+  border: 1px solid #2a3542;
+  background: #0d1117;
+  color: #7EC8E3;
+}
+
+html.dark-theme .admin-zonas__preview {
+  border: 1px solid #2a3542;
+}
+
+html.dark-theme .admin-zonas .btn {
+  background: #0B2545;
+  color: #fff;
+}
+
+html.dark-theme .admin-zonas .btn--outline {
+  border: 1px solid #7EC8E3;
+}
+
+html.dark-theme .admin-zonas__list-header select {
+  border: 1px solid #2a3542;
+  background: #161b22;
+}
+
+html.dark-theme .zona-card {
+  background: #161b22;
+  border: 1px solid #2a3542;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-theme .zona-card__top h4 {
+  color: #7EC8E3;
+}
+
+html.dark-theme .zona-card__desc,
+html.dark-theme .zona-card__crime {
+  color: #9db4c7;
+}

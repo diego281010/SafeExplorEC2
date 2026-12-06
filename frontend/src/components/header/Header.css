@@ -1,0 +1,289 @@
+:root {
+    --colorUno: #701B23;       /* Rojo vino principal (color original) */
+    --colorUnoHover: #a31d22;  /* Variante para hover/acentos */
+    --colorDos: #FFAE00;       /* Ámbar de acento */
+    --colorTres: #FFFFFF;
+    --colorCinco: #000000;
+}
+
+/* ===== MODO OSCURO (toggle global del sitio) ===== */
+html.dark-theme {
+    --bg: #37373D;
+    --text: #c9d6e3;
+    --text-h: #e8f1fa;
+    --border: #2e303a;
+
+    --colorUno: #0B2545;       /* Azul oscuro principal en modo oscuro */
+    --colorUnoHover: #163B6B;  /* Azul un poco más claro para hover/acentos */
+    --colorOscuro: #0d1117;    /* Negro/gris muy oscuro para fondos */
+    --colorOscuro2: #161b22;   /* Superficie oscura secundaria (tarjetas) */
+    --colorCeleste: #7EC8E3;   /* Celeste para texto sobre fondos oscuros */
+    --colorCelesteFuerte: #38BDF8;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--colorTres);
+    color: var(--colorTres);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    background: var(--colorTres);
+    color: var(--colorUno);
+}
+
+/* Header */
+.header {
+    background-color: var(--colorUno);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    position: relative;
+}
+
+/* Botón hamburguesa - oculto en desktop */
+.hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--colorTres);
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 6px;
+    line-height: 1;
+    z-index: 1001;
+}
+
+/* Contenedor derecho */
+.header__right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    width: 60px;
+    height: 60px;
+}
+
+.logo h1 {
+    color: white;
+    margin: 0;
+    font-size: 2.5rem;
+    text-transform: none;
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+/* ===== ESTILOS PARA TEXTROLL ===== */
+.text-roll-container {
+    display: inline-block;
+    position: relative;
+    overflow: hidden; /* 👈 Esto oculta el texto duplicado */
+    line-height: 1.2;
+}
+
+.text-roll-top {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.text-roll-bottom {
+    display: flex;
+    flex-wrap: nowrap;
+    position: absolute;
+    inset: 0;
+}
+
+.text-roll-letter {
+    display: inline-block;
+    white-space: pre;
+}
+
+.text-roll-logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    display: inline-block;
+}
+
+.text-roll-ec-wrapper {
+    display: inline-block;
+}
+
+.text-roll-ec {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #FFAE00;
+    display: inline-block;
+}
+
+/* ===== NAVEGACIÓN SIN ANIMACIÓN ===== */
+.nav {
+    display: flex;
+    gap: 18px;
+    margin-left: auto;
+    margin-right: 30px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: var(--colorTres);
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+.nav a.activo {
+    color: var(--colorDos);
+    font-weight: bold;
+}
+
+.nav a:hover {
+    opacity: 0.8;
+}
+
+/* Cuenta */
+.account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.account svg {
+    color: white;
+    font-size: 28px;
+}
+
+.account a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+.header__logout {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.header__logout:hover {
+    background: white;
+    color: var(--colorUno);
+}
+
+/* ========================= */
+/* MOBILE + TABLET (menú hamburguesa) */
+/* ========================= */
+@media (max-width: 1023px) {
+    .header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 15px 20px;
+    }
+
+    .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Panel desplegable, oculto por defecto */
+    .header__right {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 15px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        margin-top: 0;
+        transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease;
+    }
+
+    .header__right--open {
+        max-height: 80vh;
+        opacity: 1;
+        margin-top: 15px;
+        overflow-y: auto;
+    }
+
+    .nav {
+        margin: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .nav a {
+        font-size: 1rem;
+    }
+
+    .account {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+@media (max-width: 767px) {
+    .logo {
+        justify-content: center;
+    }
+
+    .logo h1 {
+        font-size: 2rem;
+    }
+
+    .text-roll-logo,
+    .text-roll-ec {
+        font-size: 2rem;
+    }
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .logo h1 {
+        font-size: 2rem;
+    }
+
+    .text-roll-logo,
+    .text-roll-ec {
+        font-size: 2rem;
+    }
+
+    .search input {
+        width: 120px;
+    }
+}

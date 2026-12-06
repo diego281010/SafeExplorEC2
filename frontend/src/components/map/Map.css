@@ -1,0 +1,211 @@
+/* Leaflet Map Section */
+.leaflet-map-section {
+  padding: 2rem;
+  background: #f4f1ec;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.leaflet-map-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.leaflet-map-header h2 {
+  color: #701b23;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.leaflet-map-header p {
+  color: #666;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.leaflet-map-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.leaflet-search-group {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 250px;
+}
+
+.leaflet-search-group input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.leaflet-search-group input:focus {
+  border-color: #ffae00;
+}
+
+.leaflet-search-btn {
+  background: #701b23;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.leaflet-search-btn:hover {
+  opacity: 0.9;
+}
+
+.leaflet-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.leaflet-filter-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.leaflet-filter-group select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  background: white;
+}
+
+.leaflet-map-container {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px 24px;
+  border-radius: 8px;
+  z-index: 1000;
+  font-weight: 600;
+  color: #701b23;
+}
+
+.leaflet-legend {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.legend-dot.riesgo {
+  background: #d9534f;
+}
+
+.legend-dot.turistica {
+  background: #5cb85c;
+}
+
+@media (max-width: 600px) {
+  .leaflet-map-section {
+    padding: 1rem;
+  }
+
+  .leaflet-map-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .leaflet-map-controls {
+    flex-direction: column;
+  }
+
+  .leaflet-search-group {
+    flex-direction: column;
+  }
+
+  .leaflet-map-container {
+    height: 350px;
+  }
+}
+
+.leaflet-search-group input,
+.leaflet-filter-group select,
+.leaflet-filter-group select option {
+  color: #333;           /* Texto oscuro sobre fondo blanco */
+  background-color: #fff;
+}
+
+/* ===== MODO OSCURO ===== */
+html.dark-theme .leaflet-map-section {
+  background-color: #37373D;
+}
+
+html.dark-theme .leaflet-map-header h2,
+html.dark-theme .leaflet-filter-group label {
+  color: #7EC8E3;
+}
+
+html.dark-theme .leaflet-map-header p,
+html.dark-theme .leaflet-legend {
+  color: #9db4c7;
+}
+
+html.dark-theme .leaflet-search-group input,
+html.dark-theme .leaflet-filter-group select {
+  border: 1px solid #2a3542;
+  background: #161b22;
+  color: #7EC8E3;
+}
+
+html.dark-theme .leaflet-search-btn {
+  background-color: #0B2545;
+}
+
+html.dark-theme .leaflet-search-btn:hover {
+  background-color: #163B6B;
+}
+
+html.dark-theme .leaflet-map-container {
+  border: 1px solid #2a3542;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+html.dark-theme .leaflet-loading {
+  background: rgba(13, 17, 23, 0.9);
+  color: #7EC8E3;
+}
