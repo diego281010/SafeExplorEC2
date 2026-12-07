@@ -41,10 +41,23 @@ const sendMailToRegister = async (userMail, token) => {
     console.log('Correo de confirmación enviado:', info.messageId)
 }
 
-// TODO Briander: sendMailToRecoveryPassword(userMail, token)
-// Puede reutilizar crearTransporter() y plantilla() con el link
-// `${process.env.URL_FRONTEND}/recuperar-password/${token}`
+const sendMailToRecoveryPassword = async (userMail, token) => {
+    const link = `${process.env.URL_FRONTEND}/recuperar-password/${token}`
+    const info = await crearTransporter().sendMail({
+        from: process.env.USER_MAILTRAP,
+        to: userMail,
+        subject: 'SafeExplorEC - Recupera tu contraseña',
+        html: plantilla(
+            'Recuperación de contraseña',
+            'Recibimos una solicitud para restablecer tu contraseña. Haz clic en el botón para crear una nueva. Si no fuiste tú, ignora este correo.',
+            'Restablecer contraseña',
+            link
+        )
+    })
+    console.log('Correo de recuperación enviado:', info.messageId)
+}
 
 export {
-    sendMailToRegister
+    sendMailToRegister,
+    sendMailToRecoveryPassword
 }

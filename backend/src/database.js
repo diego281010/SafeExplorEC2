@@ -1,4 +1,10 @@
 import mongoose from 'mongoose'
+import dns from 'node:dns'
+
+// En algunas redes/PCs con Windows el DNS local rechaza la consulta SRV de
+// mongodb+srv (querySrv ECONNREFUSED). En local usamos DNS públicos; en Vercel no
+// hace falta y no tocamos su DNS.
+if (!process.env.VERCEL) dns.setServers(['8.8.8.8', '1.1.1.1'])
 
 // Promesa de conexión compartida: se reutiliza entre peticiones y se reinicia si falla.
 // En Vercel (serverless) la función se congela entre peticiones, así que la conexión

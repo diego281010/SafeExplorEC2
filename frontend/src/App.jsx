@@ -17,12 +17,15 @@ const Mapas = lazy(() => import("./pages/Mapas.jsx"));
 const Login = lazy(() => import("./components/login/Login.jsx"));
 const Register = lazy(() => import("./components/register/Register.jsx"));
 const Confirmar = lazy(() => import("./pages/Confirmar.jsx"));
+const OlvidePassword = lazy(() => import("./pages/OlvidePassword.jsx"));
+const NuevoPassword = lazy(() => import("./pages/NuevoPassword.jsx"));
 const Zonas = lazy(() => import("./pages/Zonas.jsx"));
 const AdminZonasPage = lazy(() => import("./pages/AdminZonasPage.jsx"));
 const Quejas = lazy(() => import("./pages/Quejas.jsx"));
 const AccessDenied = lazy(() => import("./pages/AccessDenied.jsx"));
 const Perfil = lazy(() => import("./pages/Perfil.jsx"));
 const Estadisticas = lazy(() => import("./pages/Estadisticas.jsx"));
+
 
 function AppShell() {
   // El chatbot de Zapier se carga una sola vez desde index.html
@@ -44,6 +47,8 @@ function AppShell() {
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/confirmar/:token" element={<Confirmar />} />
+              <Route path="/olvide-password" element={<OlvidePassword />} />
+              <Route path="/recuperar-password/:token" element={<NuevoPassword />} />
               <Route path="/acceso-denegado" element={<AccessDenied />} />
               <Route path="/mapas" element={<Mapas />} />
               <Route path="/zonas" element={<Zonas />} />
