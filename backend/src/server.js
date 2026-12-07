@@ -3,12 +3,17 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import routerUsuarios from './routers/usuario_routes.js';
+import connection from './database.js';
 
 // Inicializaciones
 const app = express();
 
 // Configuraciones
 dotenv.config();
+
+// Conexión a la BDD: va aquí y no en index.js porque Vercel usa este archivo
+// (el que importa express) como punto de entrada y nunca ejecuta index.js
+connection();
 
 // Middlewares
 app.use(express.json());
