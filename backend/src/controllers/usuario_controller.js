@@ -1,5 +1,6 @@
 import Usuario from '../models/Usuario.js'
 import { sendMailToRegister } from '../config/nodemailer.js'
+import { crearTokenJWT } from '../helpers/crearJWT.js'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/
@@ -91,11 +92,47 @@ const confirmarEmail = async (req, res) => {
 // ================================================================
 
 const login = async (req, res) => {
-    res.status(501).json({ msg: 'Pendiente: login (Alejandro)' })
+    try {
+        const { email, password } = req.body || {}
+
+        // 1. Validaciones
+        if (!email || !password || !String(email).trim() || !String(password).trim()) {
+            return res.status(400).json({ msg: 'Lo sentimos, debes llenar todos los campos' })
+        }
+
+        const usuarioBDD = await Usuario.findOne({ email: String(email).trim().toLowerCase() })
+        if (!usuarioBDD) {
+            return res.status(404).json({ msg: 'Lo sentimos, el usuario no se encuentra registrado' })
+        }
+        if (!usuarioBDD.status) {
+            return res.status(403).json({ msg: 'Lo sentimos, tu cuenta está deshabilitada' })
+        }
+        if (!usuarioBDD.confirmEmail) {
+            return res.status(403).json({ msg: 'Lo sentimos, debes confirmar tu cuenta desde el correo' })
+        }
+
+        const passwordOk = await usuarioBDD.matchPassword(String(password))
+        if (!passwordOk) {
+            return res.status(401).json({ msg: 'Lo sentimos, el password es incorrecto' })
+        }
+
+        // 2. Lógica del negocio
+        const token = crearTokenJWT(usuarioBDD._id, usuarioBDD.rol)
+        const usuario = usuarioBDD.toObject()
+        delete usuario.password
+        delete usuario.token
+
+        // 3. Respuesta
+        res.status(200).json({ token, usuario })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: 'Error en el servidor' })
+    }
 }
 
+// verificarToken ya dejó el usuario (sin password) en req.usuario
 const perfil = async (req, res) => {
-    res.status(501).json({ msg: 'Pendiente: perfil (Alejandro)' })
+    res.status(200).json(req.usuario)
 }
 
 // ================================================================
