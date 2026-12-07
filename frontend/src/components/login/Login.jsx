@@ -76,7 +76,7 @@ function Login() {
                 placeholder="contraseña"
                 {...register("password", {
                   required: true,
-                  minLength: { value: 5, message: "La contraseña debe tener al menos 5 caracteres" },
+                  minLength: { value: 6, message: "La contraseña debe tener al menos 6 caracteres" },
                   maxLength: { value: 50, message: "Máximo 50 caracteres" },
                 })}
               />

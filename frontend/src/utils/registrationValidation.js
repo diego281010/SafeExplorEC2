@@ -8,7 +8,7 @@ export function validateUsername(username) {
 }
 
 export function validatePassword(password) {
-  return (password || '').length >= 5;
+  return (password || '').length >= 6;
 }
 
 export function findDuplicateUser({ email, username }, users = []) {

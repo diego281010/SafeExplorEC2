@@ -9,7 +9,7 @@ import {
   validatePassword,
   validateUsername,
 } from "../../utils/registrationValidation";
-import { pendiente } from "../../services/api";
+import { request } from "../../services/api";
 
 function Register() {
   const navigate = useNavigate();
@@ -47,15 +47,13 @@ function Register() {
     }
 
     if (!validatePassword(passwordValue)) {
-      setError("password", { type: "custom", message: "La contraseña debe tener al menos 5 caracteres" });
-      toast.error("La contraseña debe tener al menos 5 caracteres");
+      setError("password", { type: "custom", message: "La contraseña debe tener al menos 6 caracteres" });
+      toast.error("La contraseña debe tener al menos 6 caracteres");
       return;
     }
 
     try {
-      // TODO Sprint 1 (Registro): enviar al backend. El backend valida duplicados
-      // (correo / usuario) y envía el correo de confirmación de cuenta. Ej.:
-      //   await request("/registro", { method: "POST", body: payload })
+      // El backend valida duplicados (correo / usuario) y envía el correo de confirmación
       const payload = {
         nombre: usuario.trim(),
         username: normalizedUsername,
@@ -63,19 +61,22 @@ function Register() {
         password: passwordValue,
         rol: rol === "admin" ? "admin" : "turista",
       };
-      console.log("Registro (pendiente de backend):", { ...payload, password: "***" });
-      await pendiente("POST /registro");
+      const { msg } = await request("/registro", { method: "POST", body: payload });
 
-      toast.success("¡Registro exitoso! 🎉 Revisa tu correo para confirmar la cuenta");
+      toast.success(msg || "¡Registro exitoso! 🎉 Revisa tu correo para confirmar la cuenta");
       navigate("/login");
     } catch (error) {
       console.log(error.message);
-      if (error.message?.includes("already in use")) {
-        setError("email", { type: "custom", message: "Este correo ya está registrado" });
-        toast.error("Este correo ya está registrado");
-      } else {
-        toast.error(error.message || "Ocurrió un error al registrar el usuario");
+      const mensaje = error.message || "Ocurrió un error al registrar el usuario";
+      // Marca el campo que causó el error según la respuesta del backend
+      if (mensaje.includes("correo")) {
+        setError("email", { type: "custom", message: mensaje });
+      } else if (mensaje.includes("usuario")) {
+        setError("usuario", { type: "custom", message: mensaje });
+      } else if (mensaje.includes("contraseña")) {
+        setError("password", { type: "custom", message: mensaje });
       }
+      toast.error(mensaje);
     }
   };
 
@@ -151,7 +152,7 @@ function Register() {
                 autoComplete="new-password"
                 {...register("password", {
                   required: "La contraseña es requerida",
-                  minLength: { value: 5, message: "La contraseña debe tener al menos 5 caracteres" },
+                  minLength: { value: 6, message: "La contraseña debe tener al menos 6 caracteres" },
                   maxLength: { value: 50, message: "Máximo 50 caracteres" },
                 })}
               />

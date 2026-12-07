@@ -1,0 +1,27 @@
+import { Router } from 'express'
+import {
+    registro,
+    confirmarEmail,
+    login,
+    perfil,
+    recuperarPassword,
+    comprobarTokenPassword,
+    nuevoPassword
+} from '../controllers/usuario_controller.js'
+
+const router = Router()
+
+// Registro y confirmación de cuenta (Diego)
+router.post('/registro', registro)
+router.get('/confirmar/:token', confirmarEmail)
+
+// Login y perfil (Alejandro) -> /perfil debe protegerse con verificarToken
+router.post('/login', login)
+router.get('/perfil', perfil)
+
+// Recuperación de contraseña (Briander)
+router.post('/recuperar-password', recuperarPassword)
+router.get('/recuperar-password/:token', comprobarTokenPassword)
+router.post('/nuevo-password/:token', nuevoPassword)
+
+export default router
