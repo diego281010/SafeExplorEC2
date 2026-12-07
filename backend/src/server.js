@@ -11,6 +11,10 @@ const app = express();
 // Configuraciones
 dotenv.config();
 
+// Conexión a la BDD: va aquí y no en index.js porque Vercel usa este archivo
+// (el que importa express) como punto de entrada y nunca ejecuta index.js
+connection();
+
 // Middlewares
 app.use(express.json());
 app.use(cors());
@@ -20,17 +24,7 @@ app.set('port', process.env.PORT || 3000);
 
 // Rutas
 app.get('/', (req, res) => res.send('API SafeExplorEC funcionando'));
-// Antes de cada ruta de la API se espera la conexión a la BDD (se reutiliza si ya existe).
-// Va aquí porque Vercel usa este archivo (el que importa express) como entrada y no ejecuta index.js
-const conectarBDD = async (req, res, next) => {
-    try {
-        await connection();
-        next();
-    } catch {
-        res.status(503).json({ msg: 'No se pudo conectar a la base de datos, intenta de nuevo' });
-    }
-};
-app.use('/api', conectarBDD, routerUsuarios);
+app.use('/api', routerUsuarios);
 
 // Ruta no encontrada
 app.use((req, res) => res.status(404).send('Endpoint no encontrado - 404'));
