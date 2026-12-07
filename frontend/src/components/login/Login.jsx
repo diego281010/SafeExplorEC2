@@ -5,7 +5,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useAuth } from "../../context/AuthContext";
-import { pendiente } from "../../services/api";
+import { request } from "../../services/api";
 
 function Login() {
 
@@ -19,11 +19,8 @@ function Login() {
   const handleLogin = async (data) => {
     const { email, password } = data
     try {
-      // TODO Sprint 1 (Login): reemplazar por la llamada real al backend, p. ej.:
-      //   const { token, usuario } = await request("/login", { method: "POST", body: { email, password } })
-      //   iniciarSesion(token, usuario)
-      console.log("Login (pendiente de backend):", email, password ? "***" : "", typeof iniciarSesion)
-      await pendiente("POST /login")
+      const { token, usuario } = await request("/login", { method: "POST", body: { email, password } })
+      iniciarSesion(token, usuario)
       toast.success("¡Bienvenido de nuevo! 🎉")
       navigate('/perfil')
     } catch (error) {

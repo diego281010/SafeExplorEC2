@@ -9,6 +9,8 @@ import {
     nuevoPassword
 } from '../controllers/usuario_controller.js'
 
+import { verificarToken } from '../middlewares/autenticacion.js'
+
 const router = Router()
 
 // Registro y confirmación de cuenta (Diego)
@@ -17,7 +19,7 @@ router.get('/confirmar/:token', confirmarEmail)
 
 // Login y perfil (Alejandro) -> /perfil debe protegerse con verificarToken
 router.post('/login', login)
-router.get('/perfil', perfil)
+router.get('/perfil', verificarToken, perfil)
 
 // Recuperación de contraseña (Briander)
 router.post('/recuperar-password', recuperarPassword)
