@@ -1,5 +1,5 @@
 import Usuario from '../models/Usuario.js'
-import { sendMailToRegister } from '../config/nodemailer.js'
+import { sendMailToRegister, sendMailToRecoveryPassword } from '../config/nodemailer.js'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/
@@ -101,18 +101,103 @@ const perfil = async (req, res) => {
 // ================================================================
 // Recuperación de contraseña (Briander)
 // ================================================================
-
 const recuperarPassword = async (req, res) => {
-    res.status(501).json({ msg: 'Pendiente: recuperar contraseña (Briander)' })
+    try {
+        const { email } = req.body || {}
+
+        // 1. Validaciones
+        if (!email || !String(email).trim()) {
+            return res.status(400).json({ msg: 'Lo sentimos, debes ingresar tu correo electrónico' })
+        }
+        const emailNormalizado = String(email).trim().toLowerCase()
+        if (!EMAIL_REGEX.test(emailNormalizado)) {
+            return res.status(400).json({ msg: 'Lo sentimos, el correo no es válido' })
+        }
+
+        const usuarioBDD = await Usuario.findOne({ email: emailNormalizado })
+        if (!usuarioBDD) {
+            return res.status(404).json({ msg: 'Lo sentimos, el usuario no se encuentra registrado' })
+        }
+        if (!usuarioBDD.status) {
+            return res.status(403).json({ msg: 'Lo sentimos, tu cuenta está deshabilitada' })
+        }
+        // El campo token también guarda el enlace de confirmación: si la cuenta
+        // aún no se confirma, no lo sobrescribimos para no invalidar ese correo.
+        if (!usuarioBDD.confirmEmail) {
+            return res.status(403).json({ msg: 'Lo sentimos, primero debes confirmar tu cuenta desde el correo de registro' })
+        }
+
+        // 2. Lógica del negocio
+        const token = usuarioBDD.createToken()
+        await usuarioBDD.save()
+
+        try {
+            await sendMailToRecoveryPassword(emailNormalizado, token)
+        } catch (error) {
+            console.error('Error al enviar el correo de recuperación:', error.message)
+            usuarioBDD.token = null
+            await usuarioBDD.save()
+            return res.status(500).json({ msg: 'No se pudo enviar el correo de recuperación, intenta más tarde' })
+        }
+
+        // 3. Respuesta
+        res.status(200).json({ msg: 'Revisa tu correo electrónico para restablecer tu contraseña' })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: 'Error en el servidor' })
+    }
 }
 
 const comprobarTokenPassword = async (req, res) => {
-    res.status(501).json({ msg: 'Pendiente: comprobar token (Briander)' })
+    try {
+        const { token } = req.params
+        const usuarioBDD = await Usuario.findOne({ token })
+
+        if (!usuarioBDD || !usuarioBDD.confirmEmail) {
+            return res.status(404).json({ msg: 'El enlace no es válido o ya fue utilizado' })
+        }
+
+        res.status(200).json({ msg: 'Token confirmado, ya puedes crear tu nueva contraseña' })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: 'Error en el servidor' })
+    }
 }
 
 const nuevoPassword = async (req, res) => {
-    res.status(501).json({ msg: 'Pendiente: nueva contraseña (Briander)' })
+    try {
+        const { token } = req.params
+        const { password, confirmpassword } = req.body || {}
+
+        // 1. Validaciones
+        if (!password || !confirmpassword || !String(password).trim() || !String(confirmpassword).trim()) {
+            return res.status(400).json({ msg: 'Lo sentimos, debes llenar todos los campos' })
+        }
+        if (String(password).length < PASSWORD_MIN) {
+            return res.status(400).json({ msg: `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres` })
+        }
+        if (password !== confirmpassword) {
+            return res.status(400).json({ msg: 'Lo sentimos, las contraseñas no coinciden' })
+        }
+
+        const usuarioBDD = await Usuario.findOne({ token })
+        if (!usuarioBDD || !usuarioBDD.confirmEmail) {
+            return res.status(404).json({ msg: 'El enlace no es válido o ya fue utilizado' })
+        }
+
+        // 2. Lógica del negocio
+        usuarioBDD.password = await usuarioBDD.encryptPassword(String(password))
+        usuarioBDD.token = null
+        await usuarioBDD.save()
+
+        // 3. Respuesta
+        res.status(200).json({ msg: 'Contraseña actualizada, ya puedes iniciar sesión' })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: 'Error en el servidor' })
+    }
 }
+
 
 export {
     registro,
