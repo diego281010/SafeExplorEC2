@@ -16,6 +16,7 @@ const About = lazy(() => import("./pages/About.jsx"));
 const Mapas = lazy(() => import("./pages/Mapas.jsx"));
 const Login = lazy(() => import("./components/login/Login.jsx"));
 const Register = lazy(() => import("./components/register/Register.jsx"));
+const Confirmar = lazy(() => import("./pages/Confirmar.jsx"));
 const Zonas = lazy(() => import("./pages/Zonas.jsx"));
 const AdminZonasPage = lazy(() => import("./pages/AdminZonasPage.jsx"));
 const Quejas = lazy(() => import("./pages/Quejas.jsx"));
@@ -42,6 +43,7 @@ function AppShell() {
               <Route path="/nosotros" element={<About />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/confirmar/:token" element={<Confirmar />} />
               <Route path="/acceso-denegado" element={<AccessDenied />} />
               <Route path="/mapas" element={<Mapas />} />
               <Route path="/zonas" element={<Zonas />} />
