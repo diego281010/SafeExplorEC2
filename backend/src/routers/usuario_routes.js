@@ -4,6 +4,7 @@ import {
     confirmarEmail,
     login,
     perfil,
+    actualizarPerfil,
     recuperarPassword,
     comprobarTokenPassword,
     nuevoPassword
@@ -20,6 +21,7 @@ router.get('/confirmar/:token', confirmarEmail)
 // Login y perfil (Alejandro) -> /perfil debe protegerse con verificarToken
 router.post('/login', login)
 router.get('/perfil', verificarToken, perfil)
+router.put('/perfil', verificarToken, actualizarPerfil)
 
 // Recuperación de contraseña (Briander)
 router.post('/recuperar-password', recuperarPassword)

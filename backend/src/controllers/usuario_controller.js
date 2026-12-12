@@ -5,6 +5,8 @@ import { crearTokenJWT } from '../helpers/crearJWT.js'
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/
 const PASSWORD_MIN = 6
+const TELEFONO_REGEX = /^09\d{8}$/
+const CEDULA_REGEX = /^\d{10}$/
 
 // ================================================================
 // Registro y confirmación de cuenta (Diego)
@@ -135,6 +137,51 @@ const perfil = async (req, res) => {
     res.status(200).json(req.usuario)
 }
 
+// Actualizar perfil: solo permite cambiar nombre, apellido, teléfono y cédula.
+// El correo, el rol y la contraseña no se modifican desde aquí.
+const actualizarPerfil = async (req, res) => {
+    try {
+        const { nombre, apellido = '', telefono = '', cedula = '' } = req.body || {}
+
+        // 1. Validaciones
+        const nombreLimpio = String(nombre || '').trim()
+        const apellidoLimpio = String(apellido || '').trim()
+        const telefonoLimpio = String(telefono || '').trim()
+        const cedulaLimpia = String(cedula || '').trim()
+
+        if (!nombreLimpio) {
+            return res.status(400).json({ msg: 'Lo sentimos, el nombre es obligatorio' })
+        }
+        if (nombreLimpio.length > 50 || apellidoLimpio.length > 50) {
+            return res.status(400).json({ msg: 'Lo sentimos, el nombre y el apellido admiten máximo 50 caracteres' })
+        }
+        if (telefonoLimpio && !TELEFONO_REGEX.test(telefonoLimpio)) {
+            return res.status(400).json({ msg: 'Lo sentimos, el teléfono debe tener el formato 09XXXXXXXX' })
+        }
+        if (cedulaLimpia && !CEDULA_REGEX.test(cedulaLimpia)) {
+            return res.status(400).json({ msg: 'Lo sentimos, la cédula debe tener 10 dígitos' })
+        }
+
+        // 2. Lógica del negocio: se actualiza el usuario que viene en el token
+        const usuario = await Usuario.findByIdAndUpdate(
+            req.usuario._id,
+            {
+                nombre: nombreLimpio,
+                apellido: apellidoLimpio,
+                telefono: telefonoLimpio,
+                cedula: cedulaLimpia
+            },
+            { new: true }
+        ).select('-password -token')
+
+        // 3. Respuesta
+        res.status(200).json({ msg: 'Perfil actualizado correctamente', usuario })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: 'Error en el servidor' })
+    }
+}
+
 // ================================================================
 // Recuperación de contraseña (Briander)
 // ================================================================
@@ -156,6 +203,7 @@ export {
     confirmarEmail,
     login,
     perfil,
+    actualizarPerfil,
     recuperarPassword,
     comprobarTokenPassword,
     nuevoPassword
