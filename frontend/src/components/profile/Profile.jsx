@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useAuth } from "../../context/AuthContext";
+import { request } from "../../services/api";
 import "./Profile.css";
 
 // HU-005/006/007 (Administrador) y HU-030/031/032 (Turista):
 // registrar, visualizar y editar información personal.
 function Profile() {
-  const { user, userData, cerrarSesion } = useAuth();
+  const { user, userData, token, actualizarUsuario, cerrarSesion } = useAuth();
   const [editando, setEditando] = useState(false);
   const [guardando, setGuardando] = useState(false);
 
@@ -29,13 +30,16 @@ function Profile() {
     if (!user) return;
     setGuardando(true);
     try {
-      // TODO (sprint siguiente): PUT /perfil en el nuevo backend
-      console.log("Actualizar perfil (pendiente de backend):", data);
-      toast.info("Actualizar perfil: pendiente de conectar con el nuevo backend");
+      const respuesta = await request("/perfil", {
+        method: "PUT",
+        body: data,
+        token,
+      });
+      actualizarUsuario(respuesta.usuario);
+      toast.success(respuesta.msg);
       setEditando(false);
     } catch (error) {
-      console.log(error);
-      alert(error.message);
+      toast.error(error.message);
     } finally {
       setGuardando(false);
     }

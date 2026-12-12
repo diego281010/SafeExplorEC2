@@ -26,6 +26,16 @@ export function AuthProvider({ children }) {
     setSession(nueva);
   };
 
+  // Actualiza los datos del usuario en la sesión (por ejemplo, después de editar el perfil)
+  const actualizarUsuario = (usuario) => {
+    setSession((actual) => {
+      if (!actual) return actual;
+      const nueva = { ...actual, usuario };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nueva));
+      return nueva;
+    });
+  };
+
   const cerrarSesion = () => {
     localStorage.removeItem(STORAGE_KEY);
     setSession(null);
@@ -42,6 +52,7 @@ export function AuthProvider({ children }) {
     isAdmin: rol === "admin",
     loading: false,
     iniciarSesion,
+    actualizarUsuario,
     cerrarSesion,
   };
 
