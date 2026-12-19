@@ -138,7 +138,8 @@ const perfil = async (req, res) => {
 }
 
 // Actualizar perfil: solo permite cambiar nombre, apellido, teléfono y cédula.
-// El correo, el rol y la contraseña no se modifican desde aquí.
+// El correo, el rol y la contraseña no se modifican desde aquí
+// (la contraseña tiene su propio endpoint: actualizarPassword).
 const actualizarPerfil = async (req, res) => {
     try {
         const { nombre, apellido = '', telefono = '', cedula = '' } = req.body || {}
@@ -176,6 +177,49 @@ const actualizarPerfil = async (req, res) => {
 
         // 3. Respuesta
         res.status(200).json({ msg: 'Perfil actualizado correctamente', usuario })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: 'Error en el servidor' })
+    }
+}
+
+// Actualizar contraseña (usuario con sesión iniciada): exige la contraseña actual,
+// la nueva y su confirmación. El usuario sale del token, nunca del body.
+const actualizarPassword = async (req, res) => {
+    try {
+        const { passwordactual, passwordnuevo, confirmpassword } = req.body || {}
+
+        // 1. Validaciones
+        if ([passwordactual, passwordnuevo, confirmpassword].some(campo => !campo || !String(campo).trim())) {
+            return res.status(400).json({ msg: 'Lo sentimos, debes llenar todos los campos' })
+        }
+        if (String(passwordnuevo).length < PASSWORD_MIN) {
+            return res.status(400).json({ msg: `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres` })
+        }
+        if (passwordnuevo !== confirmpassword) {
+            return res.status(400).json({ msg: 'Lo sentimos, las contraseñas no coinciden' })
+        }
+
+        // verificarToken no trae la contraseña, por eso se consulta de nuevo
+        const usuarioBDD = await Usuario.findById(req.usuario._id)
+        if (!usuarioBDD) {
+            return res.status(404).json({ msg: 'Lo sentimos, el usuario no se encuentra registrado' })
+        }
+
+        const passwordOk = await usuarioBDD.matchPassword(String(passwordactual))
+        if (!passwordOk) {
+            return res.status(401).json({ msg: 'Lo sentimos, la contraseña actual es incorrecta' })
+        }
+        if (await usuarioBDD.matchPassword(String(passwordnuevo))) {
+            return res.status(400).json({ msg: 'Lo sentimos, la nueva contraseña debe ser distinta a la actual' })
+        }
+
+        // 2. Lógica del negocio
+        usuarioBDD.password = await usuarioBDD.encryptPassword(String(passwordnuevo))
+        await usuarioBDD.save()
+
+        // 3. Respuesta
+        res.status(200).json({ msg: 'Contraseña actualizada correctamente' })
     } catch (error) {
         console.error(error)
         res.status(500).json({ msg: 'Error en el servidor' })
@@ -289,6 +333,7 @@ export {
     login,
     perfil,
     actualizarPerfil,
+    actualizarPassword,
     recuperarPassword,
     comprobarTokenPassword,
     nuevoPassword

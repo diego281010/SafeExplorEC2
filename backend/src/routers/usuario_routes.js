@@ -5,6 +5,7 @@ import {
     login,
     perfil,
     actualizarPerfil,
+    actualizarPassword,
     recuperarPassword,
     comprobarTokenPassword,
     nuevoPassword
@@ -22,6 +23,7 @@ router.get('/confirmar/:token', confirmarEmail)
 router.post('/login', login)
 router.get('/perfil', verificarToken, perfil)
 router.put('/perfil', verificarToken, actualizarPerfil)
+router.put('/perfil/password', verificarToken, actualizarPassword)
 
 // Recuperación de contraseña (Briander)
 router.post('/recuperar-password', recuperarPassword)
