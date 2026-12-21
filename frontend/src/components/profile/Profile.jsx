@@ -12,8 +12,17 @@ function Profile() {
   const { user, userData, token, actualizarUsuario, cerrarSesion } = useAuth();
   const [editando, setEditando] = useState(false);
   const [guardando, setGuardando] = useState(false);
+  const [cambiandoPassword, setCambiandoPassword] = useState(false);
+  const [guardandoPassword, setGuardandoPassword] = useState(false);
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
+  const {
+    register: registerPass,
+    handleSubmit: handleSubmitPass,
+    reset: resetPass,
+    getValues: getValuesPass,
+    formState: { errors: errorsPass },
+  } = useForm();
 
   useEffect(() => {
     if (userData) {
@@ -45,6 +54,24 @@ function Profile() {
     }
   };
 
+  const handleUpdatePassword = async (data) => {
+    setGuardandoPassword(true);
+    try {
+      const respuesta = await request("/perfil/password", {
+        method: "PUT",
+        body: data,
+        token,
+      });
+      toast.success(respuesta.msg);
+      resetPass();
+      setCambiandoPassword(false);
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setGuardandoPassword(false);
+    }
+  };
+
   const handleLogout = () => {
     cerrarSesion();
     window.location.href = "/";
@@ -70,7 +97,73 @@ function Profile() {
           </span>
         </div>
 
-        {!editando ? (
+        {cambiandoPassword ? (
+          <form className="profile__form" onSubmit={handleSubmitPass(handleUpdatePassword)}>
+            <div className="campo">
+              <label>Contraseña actual</label>
+              <input
+                type="password"
+                autoComplete="current-password"
+                {...registerPass("passwordactual", {
+                  required: "La contraseña actual es requerida",
+                })}
+              />
+              {errorsPass.passwordactual && (
+                <span className="errors">{errorsPass.passwordactual.message}</span>
+              )}
+            </div>
+
+            <div className="campo">
+              <label>Nueva contraseña</label>
+              <input
+                type="password"
+                autoComplete="new-password"
+                {...registerPass("passwordnuevo", {
+                  required: "La nueva contraseña es requerida",
+                  minLength: { value: 6, message: "Mínimo 6 caracteres" },
+                  validate: (v) =>
+                    v !== getValuesPass("passwordactual") ||
+                    "La nueva contraseña debe ser distinta a la actual",
+                })}
+              />
+              {errorsPass.passwordnuevo && (
+                <span className="errors">{errorsPass.passwordnuevo.message}</span>
+              )}
+            </div>
+
+            <div className="campo">
+              <label>Confirmar nueva contraseña</label>
+              <input
+                type="password"
+                autoComplete="new-password"
+                {...registerPass("confirmpassword", {
+                  required: "Confirma la nueva contraseña",
+                  validate: (v) =>
+                    v === getValuesPass("passwordnuevo") || "Las contraseñas no coinciden",
+                })}
+              />
+              {errorsPass.confirmpassword && (
+                <span className="errors">{errorsPass.confirmpassword.message}</span>
+              )}
+            </div>
+
+            <div className="profile__actions">
+              <button className="btn" type="submit" disabled={guardandoPassword}>
+                {guardandoPassword ? "Guardando..." : "Guardar contraseña"}
+              </button>
+              <button
+                type="button"
+                className="btn btn--outline"
+                onClick={() => {
+                  resetPass();
+                  setCambiandoPassword(false);
+                }}
+              >
+                Cancelar
+              </button>
+            </div>
+          </form>
+        ) : !editando ? (
           <>
             <div className="profile__info">
               <div className="profile__field">
@@ -98,6 +191,9 @@ function Profile() {
             <div className="profile__actions">
               <button className="btn" onClick={() => setEditando(true)}>
                 Editar información
+              </button>
+              <button className="btn btn--outline" onClick={() => setCambiandoPassword(true)}>
+                Cambiar contraseña
               </button>
               <button className="btn btn--outline" onClick={handleLogout}>
                 Cerrar sesión
