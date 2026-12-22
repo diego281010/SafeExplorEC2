@@ -3,13 +3,15 @@
 export const API_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000/api";
 
 export async function request(path, { method = "GET", body, token } = {}) {
-  const headers = { "Content-Type": "application/json" };
+  // Con FormData (imágenes) el navegador pone solo el Content-Type correcto
+  const esFormData = body instanceof FormData;
+  const headers = esFormData ? {} : { "Content-Type": "application/json" };
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const res = await fetch(`${API_URL}${path}`, {
     method,
     headers,
-    body: body ? JSON.stringify(body) : undefined,
+    body: esFormData ? body : body ? JSON.stringify(body) : undefined,
   });
 
   const data = await res.json().catch(() => ({}));

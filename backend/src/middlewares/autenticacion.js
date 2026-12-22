@@ -24,4 +24,11 @@ const verificarToken = async (req, res, next) => {
     }
 }
 
-export { verificarToken }
+const esAdmin = (req, res, next) => {
+    if (req.usuario?.rol !== 'admin') {
+        return res.status(403).json({ msg: 'Lo sentimos, solo un administrador puede realizar esta acción' })
+    }
+    next()
+}
+
+export { verificarToken, esAdmin }

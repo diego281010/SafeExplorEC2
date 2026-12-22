@@ -1,6 +1,6 @@
 // src/components/register/Register.jsx
 import "./Register.css";
-import { FaUser, FaEnvelope, FaLock, FaShieldAlt, FaUserCog } from "react-icons/fa";
+import { FaUser, FaEnvelope, FaLock, FaShieldAlt } from "react-icons/fa";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -28,7 +28,7 @@ function Register() {
   const password = watch("password");
 
   const handleRegister = async (data) => {
-    const { email, password: passwordValue, usuario, rol } = data;
+    const { email, password: passwordValue, usuario } = data;
     const normalizedEmail = (email || "").trim().toLowerCase();
     const normalizedUsername = (usuario || "").trim().toLowerCase();
 
@@ -59,7 +59,6 @@ function Register() {
         username: normalizedUsername,
         email: normalizedEmail,
         password: passwordValue,
-        rol: rol === "admin" ? "admin" : "turista",
       };
       const { msg } = await request("/registro", { method: "POST", body: payload });
 
@@ -134,15 +133,6 @@ function Register() {
               />
             </div>
             {errors.email && <span className="errors">{errors.email.message}</span>}
-
-            <div className="input-group" data-aos="fade-right" data-aos-delay="300">
-              <FaUserCog className="icon" />
-              <select defaultValue="turista" {...register("rol", { required: "Selecciona un rol" })}>
-                <option value="turista">Turista</option>
-                <option value="admin">Administrador</option>
-              </select>
-            </div>
-            {errors.rol && <span className="errors">{errors.rol.message}</span>}
 
             <div className="input-group" data-aos="fade-left" data-aos-delay="350">
               <FaLock className="icon" />

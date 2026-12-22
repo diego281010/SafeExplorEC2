@@ -8,10 +8,11 @@ import {
     actualizarPassword,
     recuperarPassword,
     comprobarTokenPassword,
-    nuevoPassword
+    nuevoPassword,
+    registrarUsuario
 } from '../controllers/usuario_controller.js'
 
-import { verificarToken } from '../middlewares/autenticacion.js'
+import { verificarToken, esAdmin } from '../middlewares/autenticacion.js'
 
 const router = Router()
 
@@ -29,5 +30,8 @@ router.put('/perfil/password', verificarToken, actualizarPassword)
 router.post('/recuperar-password', recuperarPassword)
 router.get('/recuperar-password/:token', comprobarTokenPassword)
 router.post('/nuevo-password/:token', nuevoPassword)
+
+// Gestión de usuarios - Sprint 2 (solo admin)
+router.post('/usuarios', verificarToken, esAdmin, registrarUsuario)
 
 export default router

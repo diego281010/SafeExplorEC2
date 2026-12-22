@@ -46,6 +46,19 @@ const usuarioSchema = new Schema({
         trim: true,
         default: ''
     },
+    avatar: {
+        type: String,
+        default: ''
+    },
+    avatarID: {
+        type: String,
+        default: ''
+    },
+    registradoPor: {
+        type: Schema.Types.ObjectId,
+        ref: 'Usuario',
+        default: null
+    },
     token: {
         type: String,
         default: null
