@@ -2,6 +2,9 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import os from 'node:os';
+import fileUpload from 'express-fileupload';
+import { v2 as cloudinary } from 'cloudinary';
 import routerUsuarios from './routers/usuario_routes.js';
 import connection from './database.js';
 
@@ -11,9 +14,22 @@ const app = express();
 // Configuraciones
 dotenv.config();
 
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
+});
+
 // Middlewares
 app.use(express.json());
 app.use(cors());
+app.use(fileUpload({
+    useTempFiles: true,
+    tempFileDir: os.tmpdir(),
+    limits: { fileSize: 2 * 1024 * 1024 },
+    abortOnLimit: true,
+    responseOnLimit: JSON.stringify({ msg: 'La imagen no debe superar los 2 MB' })
+}));
 
 // Variables globales
 app.set('port', process.env.PORT || 3000);

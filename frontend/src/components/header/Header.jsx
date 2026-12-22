@@ -129,6 +129,11 @@ function Header() {
             <>
               <Link to="/quejas" className={pathname === "/quejas" ? "activo" : ""} onClick={closeMenu}>Quejas y Sugerencias</Link>
               {isAdmin && (
+                <Link to="/admin/usuarios" className={pathname === "/admin/usuarios" ? "activo" : ""} onClick={closeMenu}>
+                  Usuarios
+                </Link>
+              )}
+              {isAdmin && (
                 <Link to="/admin/zonas" className={pathname === "/admin/zonas" ? "activo" : ""} onClick={closeMenu}>
                   Panel Admin
                 </Link>

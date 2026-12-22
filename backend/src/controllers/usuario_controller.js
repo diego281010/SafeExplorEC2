@@ -1,5 +1,7 @@
 import Usuario from '../models/Usuario.js'
-import { sendMailToRegister, sendMailToRecoveryPassword } from '../config/nodemailer.js'
+import crypto from 'crypto'
+import { subirImagenCloudinary, borrarImagenCloudinary } from '../helpers/uploadCloudinary.js'
+import { sendMailToRegister, sendMailToRecoveryPassword, sendMailToNewUser } from '../config/nodemailer.js'
 import { crearTokenJWT } from '../helpers/crearJWT.js'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -14,7 +16,7 @@ const CEDULA_REGEX = /^\d{10}$/
 
 const registro = async (req, res) => {
     try {
-        const { nombre, username, email, password, rol } = req.body || {}
+        const { nombre, username, email, password } = req.body || {}
 
         // 1. Validaciones
         if ([nombre, username, email, password].some(campo => !campo || !String(campo).trim())) {
@@ -46,7 +48,7 @@ const registro = async (req, res) => {
             nombre: String(nombre).trim(),
             username: usernameNormalizado,
             email: emailNormalizado,
-            rol: rol === 'admin' ? 'admin' : 'turista'
+            rol: 'turista'
         })
         nuevoUsuario.password = await nuevoUsuario.encryptPassword(password)
         const token = nuevoUsuario.createToken()
@@ -327,7 +329,84 @@ const nuevoPassword = async (req, res) => {
 }
 
 
+// ================================================================
+// Sprint 2: Gestión de usuarios (solo administrador)
+// ================================================================
+const registrarUsuario = async (req, res) => {
+    try {
+        const { nombre, apellido = '', username, email, cedula, telefono, rol } = req.body || {}
+
+        // 1. Validaciones
+        if ([nombre, username, email, cedula, telefono].some(campo => !campo || !String(campo).trim())) {
+            return res.status(400).json({ msg: 'Lo sentimos, debes llenar todos los campos obligatorios' })
+        }
+
+        const emailNormalizado = String(email).trim().toLowerCase()
+        const usernameNormalizado = String(username).trim().toLowerCase()
+
+        if (!EMAIL_REGEX.test(emailNormalizado)) {
+            return res.status(400).json({ msg: 'Lo sentimos, el correo no es válido' })
+        }
+        if (!USERNAME_REGEX.test(usernameNormalizado)) {
+            return res.status(400).json({ msg: 'El usuario debe tener entre 3 y 20 letras, números o guion bajo' })
+        }
+        if (!CEDULA_REGEX.test(String(cedula).trim())) {
+            return res.status(400).json({ msg: 'Lo sentimos, la cédula debe tener 10 dígitos' })
+        }
+        if (!TELEFONO_REGEX.test(String(telefono).trim())) {
+            return res.status(400).json({ msg: 'Lo sentimos, el teléfono debe tener el formato 09XXXXXXXX' })
+        }
+        const imagen = req.files?.imagen
+        if (imagen && (Array.isArray(imagen) || !imagen.mimetype.startsWith('image/'))) {
+            return res.status(400).json({ msg: 'Lo sentimos, sube una sola imagen válida' })
+        }
+        if (await Usuario.findOne({ email: emailNormalizado })) {
+            return res.status(400).json({ msg: 'Lo sentimos, el correo ya se encuentra registrado' })
+        }
+        if (await Usuario.findOne({ username: usernameNormalizado })) {
+            return res.status(400).json({ msg: 'Lo sentimos, ese nombre de usuario ya está en uso' })
+        }
+
+        // 2. Lógica del negocio: contraseña temporal y cuenta ya confirmada
+        const passwordTemporal = crypto.randomBytes(6).toString('base64url')
+        const nuevoUsuario = new Usuario({
+            nombre: String(nombre).trim(),
+            apellido: String(apellido).trim(),
+            username: usernameNormalizado,
+            email: emailNormalizado,
+            rol: rol === 'admin' ? 'admin' : 'turista',
+            cedula: String(cedula).trim(),
+            telefono: String(telefono).trim(),
+            registradoPor: req.usuario._id,
+            confirmEmail: true
+        })
+        nuevoUsuario.password = await nuevoUsuario.encryptPassword(passwordTemporal)
+        if (imagen) {
+            const { secure_url, public_id } = await subirImagenCloudinary(imagen.tempFilePath)
+            nuevoUsuario.avatar = secure_url
+            nuevoUsuario.avatarID = public_id
+        }
+        await nuevoUsuario.save()
+
+        try {
+            await sendMailToNewUser(emailNormalizado, passwordTemporal)
+        } catch (error) {
+            console.error('Error al enviar las credenciales:', error.message)
+            await Usuario.findByIdAndDelete(nuevoUsuario._id)
+            if (nuevoUsuario.avatarID) await borrarImagenCloudinary(nuevoUsuario.avatarID)
+            return res.status(500).json({ msg: 'No se pudo enviar el correo, el usuario no fue registrado' })
+        }
+
+        // 3. Respuesta
+        res.status(201).json({ msg: 'Usuario registrado, se enviaron las credenciales a su correo' })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: 'Error en el servidor' })
+    }
+}
+
 export {
+    registrarUsuario,
     registro,
     confirmarEmail,
     login,

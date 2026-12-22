@@ -24,6 +24,7 @@ const AdminZonasPage = lazy(() => import("./pages/AdminZonasPage.jsx"));
 const Quejas = lazy(() => import("./pages/Quejas.jsx"));
 const AccessDenied = lazy(() => import("./pages/AccessDenied.jsx"));
 const Perfil = lazy(() => import("./pages/Perfil.jsx"));
+const RegistrarUsuario = lazy(() => import("./pages/RegistrarUsuario.jsx"));
 const Estadisticas = lazy(() => import("./pages/Estadisticas.jsx"));
 
 
@@ -79,6 +80,15 @@ function AppShell() {
                 element={
                   <ProtectedRoute allowedRoles={["admin"]}>
                     <AdminZonasPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/admin/usuarios"
+                element={
+                  <ProtectedRoute allowedRoles={["admin"]}>
+                    <RegistrarUsuario />
                   </ProtectedRoute>
                 }
               />

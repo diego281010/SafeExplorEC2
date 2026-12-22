@@ -57,7 +57,24 @@ const sendMailToRecoveryPassword = async (userMail, token) => {
     console.log('Correo de recuperación enviado:', info.messageId)
 }
 
+const sendMailToNewUser = async (userMail, password) => {
+    const link = `${process.env.URL_FRONTEND}/login`
+    const info = await crearTransporter().sendMail({
+        from: process.env.USER_MAILTRAP,
+        to: userMail,
+        subject: 'SafeExplorEC - Tus credenciales de acceso',
+        html: plantilla(
+            'Tu cuenta ha sido creada',
+            `Un administrador te registró. Tu contraseña temporal es: <b>${password}</b><br>Inicia sesión con este correo y cámbiala desde tu perfil.`,
+            'Iniciar sesión',
+            link
+        )
+    })
+    console.log('Correo de credenciales enviado:', info.messageId)
+}
+
 export {
+    sendMailToNewUser,
     sendMailToRegister,
     sendMailToRecoveryPassword
 }
